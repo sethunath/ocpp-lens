@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ocpp-lens</title>
+<style>
+  :root {
+    --bg: oklch(0.985 0.003 250); --panel: oklch(0.97 0.004 250); --ink: oklch(0.24 0.01 250);
+    --ink-2: oklch(0.45 0.01 250); --line: oklch(0.91 0.005 250); --accent: oklch(0.55 0.16 255);
+    --red: oklch(0.55 0.19 25); color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: oklch(0.19 0.006 250); --panel: oklch(0.22 0.007 250); --ink: oklch(0.93 0.005 250);
+      --ink-2: oklch(0.74 0.008 250); --line: oklch(0.3 0.008 250); --accent: oklch(0.72 0.13 255);
+      --red: oklch(0.72 0.16 25); color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--ink);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+  form { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 15px; font-weight: 650; margin: 0 0 8px; }
+  label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 13px; }
+  input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; height: 36px; padding: 0 10px; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { font: inherit; font-weight: 600; height: 36px; border: 0; border-radius: 7px; background: var(--accent); color: var(--bg); cursor: pointer; margin-top: 4px; }
+  .err { color: var(--red); margin: 0; min-height: 1.45em; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>ocpp-lens</h1>
+  <p class="err" id="err" role="alert"></p>
+  <label>User <input name="user" autocomplete="username" required autofocus></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <input type="hidden" name="next" id="next">
+  <button type="submit">Log in</button>
+</form>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.getElementById('next').value = q.get('next') || '/';
+  if (q.get('error')) document.getElementById('err').textContent = 'Wrong user name or password.';
+</script>
+</body>
+</html>
