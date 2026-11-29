@@ -8,6 +8,23 @@ collapsed. It is built for CitrineOS operators debugging charger and session pro
 files or a CitrineOS database, Hasura or REST endpoint. **OCPP 2.0.1 is not supported yet**;
 only OCPP 1.6. Issues and pull requests are welcome.
 
+![Problems list: stepping through refused StartTransactions and opening one](docs/media/problems.gif)
+
+<details>
+<summary>More: meter going backwards, raw frames, pinned fields</summary>
+
+A stop replay: only problems, the meter-backwards reading and its raw OCPP frame.
+
+![Stop replay: meter backwards and the raw frame](docs/media/replay.gif)
+
+Filtering to one message type and pinning fields (SoC, power) onto every row.
+
+![Type filter and pinned fields](docs/media/fields.gif)
+
+</details>
+
+The GIFs use the bundled anonymized samples in `testdata/samples`.
+
 ## Run with Docker
 
 Run it next to the database: every timeline is a query, and over a long link the reads are
